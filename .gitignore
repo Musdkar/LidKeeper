@@ -3,6 +3,7 @@
 .swiftpm/
 Packages/
 xcuserdata/
+work/
 
 # Generated iconset and local application bundles are reproducible from source.
 Resources/AppIcon.iconset/
