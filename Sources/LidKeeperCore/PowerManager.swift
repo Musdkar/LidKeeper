@@ -51,7 +51,7 @@ public enum PowerManagerError: LocalizedError, Sendable {
         case .commandFailed(let detail):
             return detail.isEmpty ? "系统命令执行失败。" : detail
         case .authorizationCancelled:
-            return "管理员授权已取消。"
+            return "系统授权已取消；支持 Touch ID 时可以使用指纹完成认证。"
         case .unattendedControlUnavailable:
             return "尚未安装无人值守控制权限；自动保护不会弹出认证窗口。"
         case .stateVerificationFailed(let expected, let actual):
@@ -97,6 +97,20 @@ private actor CommandRunner {
                 ))
             }
         }
+    }
+
+    /// Runs one fixed executable through macOS's Authorization Services
+    /// command-line bridge. The authorization UI belongs to macOS, so the
+    /// system can choose Touch ID or another configured authentication method.
+    /// The app never receives or stores a password, and no shell is involved.
+    func runAsAdministrator(
+        toolPath: String,
+        arguments: [String]
+    ) async throws -> CommandResult {
+        try await run(
+            "/usr/bin/security",
+            arguments: ["execute-with-privileges", toolPath] + arguments
+        )
     }
 }
 
@@ -198,9 +212,10 @@ public struct PowerManager: Sendable {
             throw PowerManagerError.unattendedControlUnavailable
         }
 
-        let command = "/usr/bin/pmset -a disablesleep \(value)"
-        let script = "do shell script \"\(command)\" with administrator privileges"
-        let result = try await commandRunner.run("/usr/bin/osascript", arguments: ["-e", script])
+        let result = try await commandRunner.runAsAdministrator(
+            toolPath: "/usr/bin/pmset",
+            arguments: ["-a", "disablesleep", value]
+        )
         guard result.status == 0 else {
             let detail = result.standardError + result.standardOutput
             if detail.lowercased().contains("user canceled")

@@ -292,7 +292,7 @@ struct ContentView: View {
                 .accessibilityLabel("立即检查状态")
             }
 
-            Text("切换时只会请求系统管理员授权，不会保存密码。")
+            Text("切换时使用 macOS 系统授权；支持 Touch ID 时可直接认证，应用不会保存密码。")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
         }

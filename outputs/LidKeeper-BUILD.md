@@ -35,7 +35,7 @@ LIDKEEPER_RUN_POWER_INTEGRATION=1 swift run -c debug LidKeeperCoreSelfTest
 
 ## 无人值守保护
 
-手动开关没有权限时会弹出系统管理员授权。要让 App 仍运行时合盖后的低电量 / 热状态 / timer 保护无需人工认证，执行：
+手动开关没有权限时会弹出 macOS 系统授权界面；支持 Touch ID 时可直接完成认证。要让 App 仍运行时合盖后的低电量 / 热状态 / timer 保护无需人工认证，执行：
 
 ```bash
 ./scripts/install-unattended-protection.sh outputs/LidKeeper.app
