@@ -1,0 +1,10 @@
+.DS_Store
+.build/
+.swiftpm/
+Packages/
+xcuserdata/
+
+# Generated iconset and local application bundles are reproducible from source.
+Resources/AppIcon.iconset/
+outputs/LidKeeper.app/
+outputs/*.zip
